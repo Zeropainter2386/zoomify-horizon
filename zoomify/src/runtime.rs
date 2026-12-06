@@ -290,7 +290,7 @@ impl Progress {
         }
     }
 
-    fn tick(&mut self, target: f64, dt: f64, c: &Config) {
+    fn tick(&mut self, target: f64, dt: f64, c: &ZoomConfig) {
         if c.eased {
             let (tin, tout) = (c.transition_in, c.transition_out.opposite());
             // A turn in the other direction keeps the eased value where it
@@ -320,14 +320,14 @@ impl Progress {
         }
     }
 
-    fn eased(&self, c: &Config) -> f64 {
+    fn eased(&self, c: &ZoomConfig) -> f64 {
         if c.eased { self.active.apply(self.value) } else { self.value }
     }
 }
 
 /// One `ZoomHelper`'s settings.
 #[derive(Clone, Copy, Debug)]
-pub struct Config {
+pub struct ZoomConfig {
     pub initial_zoom: f64,
     /// Percent per scroll step (150: 1.5x).
     pub zoom_per_step: f64,
@@ -342,7 +342,7 @@ pub struct Config {
     pub scroll_rate: f64,
 }
 
-impl Config {
+impl ZoomConfig {
     /// Scrolling out stops at the normal field of view.
     pub fn min_tiers(&self) -> i32 {
         let step = self.zoom_per_step / 100.0;
@@ -366,7 +366,7 @@ pub struct Helper {
 }
 
 impl Helper {
-    pub fn new(c: &Config) -> Self {
+    pub fn new(c: &ZoomConfig) -> Self {
         Helper {
             progress: Progress::new(c.transition_in),
             scroll: 0.0,
@@ -377,7 +377,7 @@ impl Helper {
         }
     }
 
-    pub fn tick(&mut self, zooming: bool, tiers: i32, dt: f64, c: &Config) {
+    pub fn tick(&mut self, zooming: bool, tiers: i32, dt: f64, c: &ZoomConfig) {
         if zooming && !self.zooming_last {
             self.resetting = false;
         }
@@ -412,7 +412,7 @@ impl Helper {
     }
 
     /// How many times the field of view is divided now.
-    pub fn divisor(&mut self, c: &Config) -> f64 {
+    pub fn divisor(&mut self, c: &ZoomConfig) -> f64 {
         let eased = self.progress.eased(c);
         let target = if self.resetting {
             self.reset_multiplier
@@ -563,10 +563,10 @@ impl Settings {
         s
     }
 
-    pub fn regular(&self) -> Config {
+    pub fn regular(&self) -> ZoomConfig {
         // Zoomify: lerp(smoothness / 100, 1.0, 0.1).
         let rate = 1.0 + f64::from(self.scroll_smoothness) / 100.0 * (0.1 - 1.0);
-        Config {
+        ZoomConfig {
             initial_zoom: f64::from(self.initial_zoom.max(1)),
             zoom_per_step: f64::from(self.zoom_per_step),
             max_tiers: self.scroll_step_count as i32,
@@ -579,8 +579,8 @@ impl Settings {
         }
     }
 
-    pub fn secondary(&self) -> Config {
-        Config {
+    pub fn secondary(&self) -> ZoomConfig {
+        ZoomConfig {
             initial_zoom: f64::from(self.secondary_amount.max(1)),
             zoom_per_step: 100.0,
             max_tiers: 0,

@@ -2,7 +2,7 @@
 
 A zoom with smooth transitions, scroll zoom, spyglass rules and a slow cinematic secondary zoom.
 A port of [Zoomify](https://github.com/isXander/Zoomify) by isXander, from voltzz900's Horizon port,
-rewritten on Horizon's mod API (no mixins) for **Nightly 2026-11-22**.
+rewritten on Horizon's mod API (no mixins) for **Nightly 2026-12-04** (8c40222).
 
 ## Keys (Options > Controls > Zoomify)
 
