@@ -1,7 +1,7 @@
 id = "zoomify"
 name = "Zoomify"
-version = "1.3.0"
-description = "A zoom with smooth transitions, scroll zoom, spyglass rules and a cinematic secondary zoom. Zoomify by isXander; Horizon port by voltzz900; rewritten on the mod API by Zeropainter2386; built for Nightly 2026-12-04."
+version = "1.4.0"
+description = "A zoom with smooth transitions, scroll zoom, spyglass rules and a cinematic secondary zoom. Zoomify by isXander; Horizon port by voltzz900; rewritten on the mod API by Zeropainter2386; built for Nightly 2026-12-04 as a WebAssembly mod."
 authors = ["isXander", "voltzz900", "Zeropainter2386"]
 license = "LGPL-3.0-or-later"
 homepage = "https://github.com/isXander/Zoomify"
@@ -9,9 +9,8 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 
-# A native mod on the mod API alone: no [[native.mixin]] rows, so the launcher builds it without
-# the horizon-mixins tool. Pins from the 8c40222 (Nightly 2026-12-04) SDK's sdk.json.
-[native]
-game = "26.3"
-horizon = "8c402229c92778294e2a729623355f8427372a3c"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+# A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK
+# build Cargo.toml pins; the build writes [wasm] (the module's SHA-512 and the toolchain).
+[wasm]
+sha512 = "7b50d3baeee2ea6b1f65e3857b95161065c970abb202324dc5f0f3468d1e53f637d14cd4726dff77033a16d6cdea1f16962fefe1a38d5f84844b307c09afd109"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
